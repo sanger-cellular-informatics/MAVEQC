@@ -40,11 +40,6 @@ build-docker:
     - if: "$CI_PIPELINE_SOURCE == 'push' || $CI_PIPELINE_SOURCE == 'merge_request_event'"
       exists:
         - Dockerfile
-      changes:
-        - Dockerfile
-        - DESCRIPTION
-    - if: "$CI_PIPELINE_SOURCE == 'push' && $CI_COMMIT_BRANCH =~ /^(main|develop)$/"
-      when: always
 
 
 tests:
@@ -61,4 +56,3 @@ tests:
       when: on_success
   needs:
   - job: build-docker
-    optional: true
