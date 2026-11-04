@@ -3,6 +3,8 @@
   <p align="center">A R package of quality control on SGE data</p>
 </div>
 
+For screen QC, primary DESeq2 significance calls use library-dependent (LD) counts. Size factors are estimated from synonymous-variant LD counts and applied to the LD count matrix; DESeq2 adjusted p values and shrunken log2 fold changes determine the calls. The primary tables retain the historical `.all` filenames, while their columns now report the LD results directly and omit the former post-hoc adjusted LFC and p-value columns. The HTML report displays this count source and normalization method.
+
 ## Table of Contents
 <details open>
 <summary><b>[Show or Hide]</b></summary>

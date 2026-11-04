@@ -4,6 +4,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 Note that this changelog starts with version 0.3.0.229, as no log was maintained prior to this.
 
+## Unreleased
+
+### Changed
+* Primary screen DESeq2 significance calls, plots, summaries and reports now use library-dependent (LD) counts. DESeq2 size factors are estimated from synonymous-variant LD counts and applied to the LD count matrix; calls use DESeq2 adjusted p values and shrunken log2 fold changes.
+* Primary DESeq2 result TSVs retain their historical `.all` filenames, but their schema now reflects the LD result (`log2FoldChange`, `padj`, and `stat`) and no longer includes the previous post-hoc adjusted fields. The HTML report explains the LD count source and normalization.
+
 ## 0.3.0.229 - [26th August 2026]
 
 ### Changed

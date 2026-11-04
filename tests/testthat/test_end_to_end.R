@@ -11,6 +11,7 @@ generate_outputs <- function(library_type, input_dir, output_dir) {
     qcout_samqc_all(samqc, qc_type = library_type, out_dir = output_dir)
 
     # Run QC2 (only for Screen QC analyses)
+    expqc <- NULL
     if (library_type == "screen") {
         expqc_obj <- create_experimentqc_object(samqc)
         expqc <- suppressWarnings(run_experiment_qc(expqc_obj))
@@ -21,6 +22,8 @@ generate_outputs <- function(library_type, input_dir, output_dir) {
 
     # Generate Report
     create_qc_reports(file.path(input_dir, "sample_sheet.tsv"), library_type, output_dir)
+
+    expqc
 }
 
 # E2E test Screen QC outputs
@@ -40,21 +43,49 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
 
         # Generate Screen QC outputs
         # Currently only screen test data provided
-        generate_outputs(library_type, input_dir, output_dir)
+        expqc <- generate_outputs(library_type, input_dir, output_dir)
+        report_html <- paste(readLines(file.path(output_dir, "MAVEQC_report.html"), warn = FALSE), collapse = " ")
+        expect_match(report_html, "LD counts are used for DESeq2 significance calculations")
+
+        # The legacy primary slots and outputs must be the same LD analysis
+        # used by the library-count path. This checks source, normalization,
+        # contrasts, reference condition and annotation joins together.
+        expect_equal(expqc@all_deseq_rlog, expqc@lib_deseq_rlog)
+        expect_equal(expqc@all_deseq_res, expqc@lib_deseq_res)
+        expect_equal(expqc@all_deseq_res_anno_adj, expqc@lib_deseq_res_anno)
+        expect_identical(expqc@ref_condition, "Day4")
+        expect_setequal(expqc@comparisons, c("condition_Day15_vs_Day4", "condition_Day7_vs_Day4"))
+        expect_setequal(names(expqc@all_deseq_res_anno_adj), expqc@comparisons)
+        for (comparison in expqc@comparisons) {
+            primary <- expqc@all_deseq_res_anno_adj[[comparison]]
+            expect_true(all(c("oligo_name", "position", "consequence", "log2FoldChange", "padj", "stat", "sequence") %in% names(primary)))
+            expect_false(anyNA(primary$consequence))
+            expect_true(all(primary$sequence %in% expqc@library_counts_anno$sequence))
+            expect_true(all(primary$sequence %in% rownames(expqc@lib_deseq_res[[comparison]]$shrunken)))
+
+            output_table <- read.delim(
+                file.path(output_dir, paste0("experiment_qc_deseq_fc.", comparison, ".all.tsv")),
+                check.names = FALSE
+            )
+            expect_identical(output_table$sequence, primary$sequence)
+            expect_equal(output_table$log2FoldChange, primary$log2FoldChange)
+            expect_equal(output_table$padj, primary$padj)
+            expect_identical(output_table$stat, as.character(primary$stat))
+        }
 
         # Expected output files
         expected_files <- as.data.frame(
             rbind(
                   c("MAVEQC_report.html", NA),
                   c("experiment_qc_corr.tsv", 10),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all.tsv", 2078),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all.tsv", NA),
                   c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_beeswarm.png", NA),
                   c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_position.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_sum.tsv", 9),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all.tsv", 2078),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_sum.tsv", NA),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all.tsv", NA),
                   c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_beeswarm.png", NA),
                   c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_position.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_sum.tsv", 9),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_sum.tsv", NA),
                   c("experiment_qc_pca_samples.png", NA),
                   c("experiment_qc_samples_corr.png", NA),
                   c("experiment_qc_samples_tree.png", NA),

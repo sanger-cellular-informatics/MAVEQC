@@ -2,7 +2,7 @@
 % Please edit documentation in R/experimentQC.R
 \name{run_experiment_qc_all_lfc}
 \alias{run_experiment_qc_all_lfc}
-\title{initialize function}
+\title{Select LD-count results as the primary DESeq2 results}
 \usage{
 run_experiment_qc_all_lfc(object, ...)
 
@@ -21,7 +21,7 @@ run_experiment_qc_all_lfc(object, ...)
 object
 }
 \description{
-initialize function
+Select LD-count results as the primary DESeq2 results
 
-run DESeq2 for the list of samples
+Populate the legacy primary result slots with the LD-count results and normalization.
 }
