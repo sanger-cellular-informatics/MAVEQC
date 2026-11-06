@@ -97,12 +97,14 @@ create_qc_reports <- function(samplesheet = NULL,
         #------------------#
         package_version <- paste0("MAVEQC", "-v", packageVersion("MAVEQC"))
         report_path <- paste0(qc_dir, "/", "MAVEQC_report.Rmd")
-        banner_path <- normalizePath(file.path(qc_dir, "MAVEQC_ld_counts_banner.html"), mustWork = FALSE)
-        writeLines(
-            "<div style=\"padding: 12px 16px; margin: 8px 0 20px; border-left: 6px solid #8b1e3f; background: #f8e9ed; font-size: 1.2em; font-weight: bold;\">Library-dependent counts are used for DESeq2 significance calculations.</div>",
-            banner_path
-        )
-        on.exit(unlink(banner_path), add = TRUE)
+        if (qc_type == "screen") {
+            banner_path <- normalizePath(file.path(qc_dir, "MAVEQC_library_dependent_counts_banner.html"), mustWork = FALSE)
+            writeLines(
+                "<div style=\"padding: 12px 16px; margin: 8px 0 20px; border-left: 6px solid #8b1e3f; background: #f8e9ed; font-size: 1.2em; font-weight: bold;\">Library-dependent counts are used for DESeq2 significance calculations.</div>",
+                banner_path
+            )
+            on.exit(unlink(banner_path), add = TRUE)
+        }
         sink(report_path)
 
         cat("---", "\n", sep = "")
@@ -115,8 +117,10 @@ create_qc_reports <- function(samplesheet = NULL,
         cat("        toc_depth: 4", "\n", sep = "")
         cat("        theme: united", "\n", sep = "")
         cat("        highlight: tango", "\n", sep = "")
-        cat("        includes:", "\n", sep = "")
-        cat("            before_body: \"", banner_path, "\"", "\n", sep = "")
+        if (qc_type == "screen") {
+            cat("        includes:", "\n", sep = "")
+            cat("            before_body: \"", banner_path, "\"", "\n", sep = "")
+        }
         cat("---", "\n", sep = "")
         cat("\n", sep = "")
 
