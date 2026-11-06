@@ -967,7 +967,8 @@ setMethod(
         }
 
         qcout_expqc_corr(object = object, out_dir = out_dir)
-        # The legacy `all` selector resolves to the primary LD result slots.
+        # Keep the `.all` output filenames for compatibility. These tables use
+        # the primary results calculated from library-dependent counts.
         qcout_expqc_deseq(object = object, eqc_type = "all", out_dir = out_dir)
     }
 )
@@ -1103,19 +1104,14 @@ setMethod(
             df_outs_summary[, 5] <- paste0(maveqc_config$expqc_lfc_min, " ~ ", maveqc_config$expqc_lfc_max)
             for (j in 1:nrow(df_outs_summary)) {
                 df_tmp <- df_outs[consequence == df_outs_summary$consequence[j]]
-                lfc_column <- if ("adj_log2FoldChange" %in% names(df_tmp)) {
-                    "adj_log2FoldChange"
-                } else {
-                    "log2FoldChange"
-                }
 
                 df_outs_summary[j, 2] <- nrow(df_tmp[stat == "depleted"])
                 df_outs_summary[j, 3] <- nrow(df_tmp[stat == "no impact"])
                 df_outs_summary[j, 4] <- nrow(df_tmp[stat == "enriched"])
 
                 df_outs_summary[j, 6] <- nrow(df_tmp)
-                df_outs_summary[j, 7] <- sum(df_tmp[[lfc_column]] < maveqc_config$expqc_lfc_min |
-                                             df_tmp[[lfc_column]] > maveqc_config$expqc_lfc_max,
+                df_outs_summary[j, 7] <- sum(df_tmp$log2FoldChange < maveqc_config$expqc_lfc_min |
+                                             df_tmp$log2FoldChange > maveqc_config$expqc_lfc_max,
                                              na.rm = TRUE)
             }
 

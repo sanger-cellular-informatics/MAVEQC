@@ -787,7 +787,8 @@ setMethod(
 
         qcplot_expqc_sample_corr(object = object, plot_dir = plot_dir)
         qcplot_expqc_sample_pca(object = object, plot_dir = plot_dir)
-        # The legacy `all` selector resolves to the primary LD result slots.
+        # Keep the `.all` output filenames for compatibility. These plots use
+        # the primary results calculated from library-dependent counts.
         qcplot_expqc_deseq_fc(object = object, eqc_type = "all", plot_type = "beeswarm", plot_dir = plot_dir)
         qcplot_expqc_deseq_fc_pos(object = object, eqc_type = "all", plot_dir = plot_dir)
     }

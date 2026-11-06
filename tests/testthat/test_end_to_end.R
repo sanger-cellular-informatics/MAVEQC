@@ -45,11 +45,11 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
         # Currently only screen test data provided
         expqc <- generate_outputs(library_type, input_dir, output_dir)
         report_html <- paste(readLines(file.path(output_dir, "MAVEQC_report.html"), warn = FALSE), collapse = " ")
-        expect_match(report_html, "LD counts are used for DESeq2 significance calculations")
+        expect_match(report_html, "Library-dependent counts are used for DESeq2 significance calculations")
 
-        # The legacy primary slots and outputs must be the same LD analysis
-        # used by the library-count path. This checks source, normalization,
-        # contrasts, reference condition and annotation joins together.
+        # The existing primary slots and outputs must use the library-dependent analysis.
+        # Check the count source, normalization, contrasts, reference condition,
+        # and annotation joins together.
         expect_equal(expqc@all_deseq_rlog, expqc@lib_deseq_rlog)
         expect_equal(expqc@all_deseq_res, expqc@lib_deseq_res)
         expect_equal(expqc@all_deseq_res_anno_adj, expqc@lib_deseq_res_anno)
@@ -67,6 +67,7 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
                 file.path(output_dir, paste0("experiment_qc_deseq_fc.", comparison, ".all.tsv")),
                 check.names = FALSE
             )
+            expect_equal(nrow(output_table), nrow(primary))
             expect_identical(output_table$sequence, primary$sequence)
             expect_equal(output_table$log2FoldChange, primary$log2FoldChange)
             expect_equal(output_table$padj, primary$padj)
@@ -74,6 +75,8 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
         }
 
         # Expected output files
+        # DESeq2 result row counts are checked against the computed primary
+        # results above; the old fixed counts described the previous result path.
         expected_files <- as.data.frame(
             rbind(
                   c("MAVEQC_report.html", NA),

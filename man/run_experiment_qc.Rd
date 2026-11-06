@@ -2,7 +2,7 @@
 % Please edit documentation in R/experimentQC.R
 \name{run_experiment_qc}
 \alias{run_experiment_qc}
-\title{Select LD-count results as the primary DESeq2 results}
+\title{Select library-dependent count results as the primary DESeq2 results}
 \usage{
 run_experiment_qc(object, ...)
 
@@ -29,7 +29,7 @@ run_experiment_qc(object, ...)
 object
 }
 \description{
-Select LD-count results as the primary DESeq2 results
+Select library-dependent count results as the primary DESeq2 results
 
-Run DESeq2 and identify the LD-count results as primary.
+Run DESeq2 and identify the library-dependent count results as primary.
 }

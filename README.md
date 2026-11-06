@@ -3,8 +3,6 @@
   <p align="center">A R package of quality control on SGE data</p>
 </div>
 
-For screen QC, primary DESeq2 significance calls use library-dependent (LD) counts. Size factors are estimated from synonymous-variant LD counts and applied to the LD count matrix; DESeq2 adjusted p values and shrunken log2 fold changes determine the calls. The primary tables retain the historical `.all` filenames, while their columns now report the LD results directly and omit the former post-hoc adjusted LFC and p-value columns. The HTML report displays this count source and normalization method.
-
 ## Table of Contents
 <details open>
 <summary><b>[Show or Hide]</b></summary>
@@ -214,6 +212,9 @@ qcout_samqc_all(samqc, qc_type = "screen", out_dir = output_dir)
 <a id="sqc2"></a>
 ### QC 2: Experimental QC
 MAVEQC automatically creates the coldata (```maveqc_deseq_coldata```) from sample sheet for Screen QC.
+
+#### Primary DESeq2 significance results
+Primary DESeq2 significance calls use library-dependent counts. MAVEQC estimates size factors from synonymous-variant library-dependent counts and applies them to the library-dependent count matrix. Calls use DESeq2 adjusted p-values and shrunken log2 fold changes. Result tables keep the `.all` filenames for compatibility, while their columns report these primary results directly without the former post-hoc adjusted fields. The HTML report identifies the count source and normalization method.
 
 #### coldata example:
 | sample_name | replicate | condition |

@@ -3,7 +3,7 @@ setGeneric("run_experiment_qc", function(object, ...) {
   standardGeneric("run_experiment_qc")
 })
 
-#' Select LD-count results as the primary DESeq2 results
+#' Select library-dependent count results as the primary DESeq2 results
 #'
 #' @export
 #' @name run_experiment_qc
@@ -21,10 +21,10 @@ setMethod(
                           dcut = maveqc_config$expqc_lfc_depleted,
                           ecut = maveqc_config$expqc_lfc_enriched,
                           ntop = maveqc_config$expqc_top_variants) {
-        cat("Running DESeq2 on LD library counts for PCA and primary significance results...", "\n", sep = "")
+        cat("Running DESeq2 on library-dependent counts for PCA and variant significance testing...", "\n", sep = "")
         object <- run_experiment_qc_lib_lfc(object, pcut = pcut, dcut = dcut, ecut = ecut, ntop = ntop)
 
-        cat("Selecting LD library-count results as the primary DESeq2 results...", "\n", sep = "")
+        cat("Selecting library-dependent count results as the primary DESeq2 results...", "\n", sep = "")
         object <- run_experiment_qc_all_lfc(object, pcut = pcut, dcut = dcut, ecut = ecut)
     }
 )
@@ -156,7 +156,7 @@ setGeneric("run_experiment_qc_all_lfc", function(object, ...) {
   standardGeneric("run_experiment_qc_all_lfc")
 })
 
-#' Select LD-count results as the primary DESeq2 results
+#' Select library-dependent count results as the primary DESeq2 results
 #'
 #' @export
 #' @name run_experiment_qc_all_lfc
@@ -172,10 +172,8 @@ setMethod(
                           pcut,
                           dcut,
                           ecut) {
-        # Keep the historical `all_*` slots populated for downstream consumers,
-        # but make them aliases of the LD analysis. This preserves the public
-        # output filenames while ensuring every primary table and plot uses the
-        # same counts, normalization, contrasts, reference and DESeq2 calls.
+        # Existing plot and export methods read the `all_*` slots. Populate
+        # them with the primary results calculated from library-dependent counts.
         if (length(object@lib_deseq_res_anno) == 0L) {
             object <- run_experiment_qc_lib_lfc(
                 object,
@@ -186,7 +184,7 @@ setMethod(
             )
         }
 
-        cat("    |--> Using LD results normalized with synonymous-variant size factors...", "\n", sep = "")
+        cat("    |--> Using library-dependent results normalized with synonymous-variant size factors...", "\n", sep = "")
         object@all_deseq_rlog <- object@lib_deseq_rlog
         object@all_deseq_res <- object@lib_deseq_res
         object@all_deseq_res_anno <- object@lib_deseq_res_anno

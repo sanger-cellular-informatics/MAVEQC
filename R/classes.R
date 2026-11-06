@@ -397,10 +397,10 @@ setClass("prcomp")
 #' @slot lib_pca_res                the pca results for all the samples using library counts
 #' @slot lib_deseq_res              a list of deseq results of all the comparison against reference using library counts
 #' @slot lib_deseq_res_anno         a list of deseq results with consequence annotations using library counts
-#' @slot all_deseq_rlog             legacy primary result slot; aliases the LD-count rlog values
-#' @slot all_deseq_res              legacy primary result slot; aliases the LD-count DESeq2 results
-#' @slot all_deseq_res_anno         legacy primary result slot; aliases annotated LD-count results
-#' @slot all_deseq_res_anno_adj     legacy primary result slot; aliases annotated LD-count results (no separate post-hoc adjustment)
+#' @slot all_deseq_rlog             primary DESeq2 rlog values from library-dependent counts; the slot name is retained for compatibility
+#' @slot all_deseq_res              primary DESeq2 results from library-dependent counts; the slot name is retained for compatibility
+#' @slot all_deseq_res_anno         primary annotated DESeq2 results from library-dependent counts
+#' @slot all_deseq_res_anno_adj     primary annotated DESeq2 results from library-dependent counts; no separate post-hoc adjustment is applied
 setClass("experimentQC",
     slots = list(
         samples = "list",

@@ -99,7 +99,7 @@ create_qc_reports <- function(samplesheet = NULL,
         report_path <- paste0(qc_dir, "/", "MAVEQC_report.Rmd")
         banner_path <- normalizePath(file.path(qc_dir, "MAVEQC_ld_counts_banner.html"), mustWork = FALSE)
         writeLines(
-            "<div style=\"padding: 12px 16px; margin: 8px 0 20px; border-left: 6px solid #8b1e3f; background: #f8e9ed; font-size: 1.2em; font-weight: bold;\">LD counts are used for DESeq2 significance calculations.</div>",
+            "<div style=\"padding: 12px 16px; margin: 8px 0 20px; border-left: 6px solid #8b1e3f; background: #f8e9ed; font-size: 1.2em; font-weight: bold;\">Library-dependent counts are used for DESeq2 significance calculations.</div>",
             banner_path
         )
         on.exit(unlink(banner_path), add = TRUE)
@@ -842,19 +842,19 @@ create_qc_reports <- function(samplesheet = NULL,
 
         if (qc_type == "screen") {
             cat("#### 4.1.2. Methods of DESeq2 calculation (refer to 2.3.3 and 2.3.4)", "\n", sep = "")
-            cat("1) use library-dependent (LD) counts for DESeq2 significance calculations", "\n", sep = "")
-            cat("2) estimate DESeq2 size factors from synonymous-variant LD counts and apply them to the LD count matrix", "\n", sep = "")
+            cat("1) use library-dependent counts for DESeq2 significance calculations", "\n", sep = "")
+            cat("2) estimate DESeq2 size factors from synonymous-variant library-dependent counts and apply them to the library-dependent count matrix", "\n", sep = "")
             cat("3) fit condition contrasts against the configured reference condition using DESeq2", "\n", sep = "")
-            cat("4) call enriched and depleted variants using DESeq2 adjusted p values and shrunken log2 fold changes", "\n", sep = "")
+            cat("4) call enriched and depleted variants using DESeq2 adjusted p-values and shrunken log2 fold changes", "\n", sep = "")
             cat("\n", sep = "")
 
             cat("### 4.2. Glossary", "\n", sep = "")
             cat("#### 4.2.1. Glossary of DESeq2 calculation (refer to 2.3.3 and 2.3.4)", "\n", sep = "")
             cat("| name | description |", "\n", sep = "")
             cat("| ----:|:---------------- |", "\n", sep = "")
-            cat("| log2FoldChange | DESeq2 shrunken log2 fold change from LD counts |", "\n", sep = "")
-            cat("| padj | DESeq2 adjusted p value from LD counts |", "\n", sep = "")
-            cat("| stat | Enriched or depleted status based on the configured adjusted p value and log2 fold change cutoffs |", "\n", sep = "")
+            cat("| log2FoldChange | DESeq2 shrunken log2 fold change from library-dependent counts |", "\n", sep = "")
+            cat("| padj | DESeq2 adjusted p-value from library-dependent counts |", "\n", sep = "")
+            cat("| stat | Enriched or depleted status based on the configured adjusted p-value and log2 fold change cutoffs |", "\n", sep = "")
         }
 
         sink()

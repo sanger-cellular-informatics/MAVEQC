@@ -2,7 +2,7 @@
 % Please edit documentation in R/experimentQC.R
 \name{run_experiment_qc_all_lfc}
 \alias{run_experiment_qc_all_lfc}
-\title{Select LD-count results as the primary DESeq2 results}
+\title{Select library-dependent count results as the primary DESeq2 results}
 \usage{
 run_experiment_qc_all_lfc(object, ...)
 
@@ -21,7 +21,7 @@ run_experiment_qc_all_lfc(object, ...)
 object
 }
 \description{
-Select LD-count results as the primary DESeq2 results
+Select library-dependent count results as the primary DESeq2 results
 
-Populate the legacy primary result slots with the LD-count results and normalization.
+Populate the existing primary result slots with the library-dependent count results and normalization.
 }
