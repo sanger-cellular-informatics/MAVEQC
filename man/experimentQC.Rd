@@ -39,13 +39,5 @@ A class representing a experiment QC object
 \item{\code{lib_deseq_res}}{a list of deseq results of all the comparison against reference using library counts}
 
 \item{\code{lib_deseq_res_anno}}{a list of deseq results with consequence annotations using library counts}
-
-\item{\code{all_deseq_rlog}}{primary DESeq2 rlog values from library-dependent counts; the slot name is retained for compatibility}
-
-\item{\code{all_deseq_res}}{primary DESeq2 results from library-dependent counts; the slot name is retained for compatibility}
-
-\item{\code{all_deseq_res_anno}}{primary annotated DESeq2 results from library-dependent counts}
-
-\item{\code{all_deseq_res_anno_adj}}{primary annotated DESeq2 results from library-dependent counts; no separate post-hoc adjustment is applied}
 }}
 

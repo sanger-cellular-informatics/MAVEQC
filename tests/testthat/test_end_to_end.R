@@ -47,17 +47,14 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
         report_html <- paste(readLines(file.path(output_dir, "MAVEQC_report.html"), warn = FALSE), collapse = " ")
         expect_match(report_html, "Library-dependent counts are used for DESeq2 significance calculations")
 
-        # The existing primary slots and outputs must use the library-dependent analysis.
-        # Check the count source, normalization, contrasts, reference condition,
-        # and annotation joins together.
-        expect_equal(expqc@all_deseq_rlog, expqc@lib_deseq_rlog)
-        expect_equal(expqc@all_deseq_res, expqc@lib_deseq_res)
-        expect_equal(expqc@all_deseq_res_anno_adj, expqc@lib_deseq_res_anno)
+        # Primary outputs must use the library-dependent analysis. Check the
+        # count source, normalization, contrasts, reference condition, and
+        # annotation joins together.
         expect_identical(expqc@ref_condition, "Day4")
         expect_setequal(expqc@comparisons, c("condition_Day15_vs_Day4", "condition_Day7_vs_Day4"))
-        expect_setequal(names(expqc@all_deseq_res_anno_adj), expqc@comparisons)
+        expect_setequal(names(expqc@lib_deseq_res_anno), expqc@comparisons)
         for (comparison in expqc@comparisons) {
-            primary <- expqc@all_deseq_res_anno_adj[[comparison]]
+            primary <- expqc@lib_deseq_res_anno[[comparison]]
             expect_true(all(c("oligo_name", "position", "consequence", "log2FoldChange", "padj", "stat", "sequence") %in% names(primary)))
             expect_false(anyNA(primary$consequence))
             expect_true(all(primary$sequence %in% expqc@library_counts_anno$sequence))

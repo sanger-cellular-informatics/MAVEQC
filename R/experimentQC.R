@@ -23,9 +23,6 @@ setMethod(
                           ntop = maveqc_config$expqc_top_variants) {
         cat("Running DESeq2 on library-dependent counts for PCA and variant significance testing...", "\n", sep = "")
         object <- run_experiment_qc_lib_lfc(object, pcut = pcut, dcut = dcut, ecut = ecut, ntop = ntop)
-
-        cat("Selecting library-dependent count results as the primary DESeq2 results...", "\n", sep = "")
-        object <- run_experiment_qc_all_lfc(object, pcut = pcut, dcut = dcut, ecut = ecut)
     }
 )
 
@@ -146,49 +143,6 @@ setMethod(
 
             object@lib_deseq_res_anno[[comparisions[i]]] <- res
         }
-
-        return(object)
-    }
-)
-
-#' initialize function
-setGeneric("run_experiment_qc_all_lfc", function(object, ...) {
-  standardGeneric("run_experiment_qc_all_lfc")
-})
-
-#' Select library-dependent count results as the primary DESeq2 results
-#'
-#' @export
-#' @name run_experiment_qc_all_lfc
-#' @param object  experimentQC object
-#' @param pcut    the padj cutoff
-#' @param dcut    the depleted log2 fold change cutoff
-#' @param ecut    the enriched log2 fold change cutoff
-#' @return object
-setMethod(
-    "run_experiment_qc_all_lfc",
-    signature = "experimentQC",
-    definition = function(object,
-                          pcut,
-                          dcut,
-                          ecut) {
-        # Existing plot and export methods read the `all_*` slots. Populate
-        # them with the primary results calculated from library-dependent counts.
-        if (length(object@lib_deseq_res_anno) == 0L) {
-            object <- run_experiment_qc_lib_lfc(
-                object,
-                pcut = pcut,
-                dcut = dcut,
-                ecut = ecut,
-                ntop = maveqc_config$expqc_top_variants
-            )
-        }
-
-        cat("    |--> Using library-dependent results normalized with synonymous-variant size factors...", "\n", sep = "")
-        object@all_deseq_rlog <- object@lib_deseq_rlog
-        object@all_deseq_res <- object@lib_deseq_res
-        object@all_deseq_res_anno <- object@lib_deseq_res_anno
-        object@all_deseq_res_anno_adj <- object@lib_deseq_res_anno
 
         return(object)
     }
