@@ -43,37 +43,11 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
 
         # Generate Screen QC outputs
         # Currently only screen test data provided
-        expqc <- generate_outputs(library_type, input_dir, output_dir)
-        report_html <- paste(readLines(file.path(output_dir, "MAVEQC_report.html"), warn = FALSE), collapse = " ")
-        expect_match(report_html, "Library-dependent counts are used for DESeq2 significance calculations")
-
-        # Primary outputs must use the library-dependent analysis. Check the
-        # count source, normalization, contrasts, reference condition, and
-        # annotation joins together.
-        expect_identical(expqc@ref_condition, "Day4")
-        expect_setequal(expqc@comparisons, c("condition_Day15_vs_Day4", "condition_Day7_vs_Day4"))
-        expect_setequal(names(expqc@lib_deseq_res_anno), expqc@comparisons)
-        for (comparison in expqc@comparisons) {
-            primary <- expqc@lib_deseq_res_anno[[comparison]]
-            expect_true(all(c("oligo_name", "position", "consequence", "log2FoldChange", "padj", "stat", "sequence") %in% names(primary)))
-            expect_false(anyNA(primary$consequence))
-            expect_true(all(primary$sequence %in% expqc@library_counts_anno$sequence))
-            expect_true(all(primary$sequence %in% rownames(expqc@lib_deseq_res[[comparison]]$shrunken)))
-
-            output_table <- read.delim(
-                file.path(output_dir, paste0("experiment_qc_deseq_fc.", comparison, ".all.tsv")),
-                check.names = FALSE
-            )
-            expect_equal(nrow(output_table), nrow(primary))
-            expect_identical(output_table$sequence, primary$sequence)
-            expect_equal(output_table$log2FoldChange, primary$log2FoldChange)
-            expect_equal(output_table$padj, primary$padj)
-            expect_identical(output_table$stat, as.character(primary$stat))
-        }
+        generate_outputs(library_type, input_dir, output_dir)
 
         # Expected output files
-        # DESeq2 result row counts are checked against the computed primary
-        # results above; the old fixed counts described the previous result path.
+        # The E2E test checks that expected outputs are produced; detailed
+        # DESeq2 table contents are covered by test_qc_outs.R.
         expected_files <- as.data.frame(
             rbind(
                   c("MAVEQC_report.html", NA),
@@ -151,7 +125,7 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
         # Check file size greater than zero
         for (i in seq_along(expected_files$file_name)) {
             file_name <- expected_files$file_name[i]
-            if (file_name %in% generated_files$file_name && !grepl("\\.tsv$", file_name, ignore.case = TRUE)) {
+            if (file_name %in% generated_files$file_name) {
                 generated_file_size <- generated_files[generated_files$file_name == file_name, ]$file_size_bytes
                 expect_gt(generated_file_size, 0,
                           label = sprintf("File '%s' with size %s that", file_name, generated_file_size))

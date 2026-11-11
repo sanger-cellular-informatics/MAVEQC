@@ -97,14 +97,6 @@ create_qc_reports <- function(samplesheet = NULL,
         #------------------#
         package_version <- paste0("MAVEQC", "-v", packageVersion("MAVEQC"))
         report_path <- paste0(qc_dir, "/", "MAVEQC_report.Rmd")
-        if (qc_type == "screen") {
-            banner_path <- normalizePath(file.path(qc_dir, "MAVEQC_library_dependent_counts_banner.html"), mustWork = FALSE)
-            writeLines(
-                "<div style=\"padding: 12px 16px; margin: 8px 0 20px; border-left: 6px solid #8b1e3f; background: #f8e9ed; font-size: 1.2em; font-weight: bold;\">Library-dependent counts are used for DESeq2 significance calculations.</div>",
-                banner_path
-            )
-            on.exit(unlink(banner_path), add = TRUE)
-        }
         sink(report_path)
 
         cat("---", "\n", sep = "")
@@ -117,10 +109,6 @@ create_qc_reports <- function(samplesheet = NULL,
         cat("        toc_depth: 4", "\n", sep = "")
         cat("        theme: united", "\n", sep = "")
         cat("        highlight: tango", "\n", sep = "")
-        if (qc_type == "screen") {
-            cat("        includes:", "\n", sep = "")
-            cat("            before_body: \"", banner_path, "\"", "\n", sep = "")
-        }
         cat("---", "\n", sep = "")
         cat("\n", sep = "")
 
@@ -846,7 +834,7 @@ create_qc_reports <- function(samplesheet = NULL,
 
         if (qc_type == "screen") {
             cat("#### 4.1.2. Methods of DESeq2 calculation (refer to 2.3.3 and 2.3.4)", "\n", sep = "")
-            cat("1) use library-dependent counts for DESeq2 significance calculations", "\n", sep = "")
+            cat("1) Library-dependent counts are used for DESeq2 significance calculations.", "\n", sep = "")
             cat("2) estimate DESeq2 size factors from synonymous-variant library-dependent counts and apply them to the library-dependent count matrix", "\n", sep = "")
             cat("3) fit condition contrasts against the configured reference condition using DESeq2", "\n", sep = "")
             cat("4) call enriched and depleted variants using DESeq2 adjusted p-values and shrunken log2 fold changes", "\n", sep = "")

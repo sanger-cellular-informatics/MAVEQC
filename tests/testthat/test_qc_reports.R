@@ -296,4 +296,9 @@ test_that("HTML Screen QC report is generated", {
       "at least 40% of accepted reads are library reads",
       fixed = TRUE
     )
+    expect_match(
+      report_html,
+      "Library-dependent counts are used for DESeq2 significance calculations.",
+      fixed = TRUE
+    )
 })
