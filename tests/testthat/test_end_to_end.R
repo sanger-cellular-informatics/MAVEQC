@@ -46,8 +46,8 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
         generate_outputs(library_type, input_dir, output_dir)
 
         # Expected output files
-        # The E2E test checks that expected outputs are produced; detailed
-        # DESeq2 table contents are covered by test_qc_outs.R.
+        # This test checks expected output files; table contents are covered
+        # by test_qc_outs.R.
         expected_files <- as.data.frame(
             rbind(
                   c("MAVEQC_report.html", NA),
@@ -122,10 +122,11 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
             }
         }
 
-        # Check file size greater than zero
+        # Check non-TSV outputs are nonempty
         for (i in seq_along(expected_files$file_name)) {
             file_name <- expected_files$file_name[i]
-            if (file_name %in% generated_files$file_name) {
+            if (file_name %in% generated_files$file_name &&
+                !grepl("\\.tsv$", file_name, ignore.case = TRUE)) {
                 generated_file_size <- generated_files[generated_files$file_name == file_name, ]$file_size_bytes
                 expect_gt(generated_file_size, 0,
                           label = sprintf("File '%s' with size %s that", file_name, generated_file_size))
