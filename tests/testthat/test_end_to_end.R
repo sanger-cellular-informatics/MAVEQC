@@ -43,7 +43,7 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
 
         # Generate Screen QC outputs
         # Currently only screen test data provided
-        generate_outputs(library_type, input_dir, output_dir)
+        expqc <- generate_outputs(library_type, input_dir, output_dir)
 
         # Expected output files
         # This test checks expected output files; table contents are covered
@@ -52,14 +52,10 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
             rbind(
                   c("MAVEQC_report.html", NA),
                   c("experiment_qc_corr.tsv", 10),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all.tsv", NA),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_beeswarm.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_position.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_sum.tsv", NA),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all.tsv", NA),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_beeswarm.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_position.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_sum.tsv", NA),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib_beeswarm.png", NA),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib_position.png", NA),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib_beeswarm.png", NA),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib_position.png", NA),
                   c("experiment_qc_pca_samples.png", NA),
                   c("experiment_qc_samples_corr.png", NA),
                   c("experiment_qc_samples_tree.png", NA),
@@ -87,6 +83,17 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
         )
         names(expected_files) <- c("file_name", "line_count")
         expected_files$line_count <- as.integer(expected_files$line_count)
+
+        result_file_checks <- lapply(expqc@comparisons, function(comparison) {
+            primary <- expqc@lib_deseq_res_anno[[comparison]]
+            result_file <- paste0("experiment_qc_deseq_fc.", comparison, ".lib.tsv")
+            summary_file <- paste0("experiment_qc_deseq_fc.", comparison, ".lib_sum.tsv")
+            data.frame(
+                file_name = c(result_file, summary_file),
+                line_count = c(nrow(primary) + 1L, length(unique(primary$consequence)) + 1L)
+            )
+        })
+        expected_files <- rbind(expected_files, do.call(rbind, result_file_checks))
 
         # Generated files
         generated_file_names <- list.files(output_dir, full.names = TRUE)

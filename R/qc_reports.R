@@ -646,11 +646,11 @@ create_qc_reports <- function(samplesheet = NULL,
 
             cat("#### 2.3.3. Fold Change (by category)", "\n", sep = "")
             cat("\n", sep = "")
-            figs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.all_beeswarm.png", full.names = TRUE)
+            figs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.lib_beeswarm.png", full.names = TRUE)
             figs <- mixedsort(figs)
-            tsvs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.all.tsv", full.names = TRUE)
+            tsvs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.lib.tsv", full.names = TRUE)
             tsvs <- mixedsort(tsvs)
-            sum_tsvs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.all_sum.tsv", full.names = TRUE)
+            sum_tsvs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.lib_sum.tsv", full.names = TRUE)
             sum_tsvs <- mixedsort(sum_tsvs)
             for (i in 1:length(figs)) {
                 tmp_header <- strsplit(tail(strsplit(figs[i], "/", fixed = TRUE)[[1]], n = 1), ".", fixed = TRUE)[[1]][2]
@@ -699,9 +699,9 @@ create_qc_reports <- function(samplesheet = NULL,
 
             cat("#### 2.3.4. Fold Change (by position)", "\n", sep = "")
             cat("\n", sep = "")
-            figs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.all_position.png", full.names = TRUE)
+            figs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.lib_position.png", full.names = TRUE)
             figs <- mixedsort(figs)
-            tsvs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.all.tsv", full.names = TRUE)
+            tsvs <- list.files(path = qc_dir, pattern = "experiment_qc_deseq_fc.*.lib.tsv", full.names = TRUE)
             tsvs <- mixedsort(tsvs)
             for (i in 1:length(figs)) {
                 tmp_header <- strsplit(tail(strsplit(figs[i], "/", fixed = TRUE)[[1]], n = 1), ".", fixed = TRUE)[[1]][2]

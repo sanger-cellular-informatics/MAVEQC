@@ -78,11 +78,11 @@ test_that("qcout_expqc_deseq writes the primary DESeq2 result table and summary"
 
     result_path <- file.path(
         out_dir,
-        paste0("experiment_qc_deseq_fc.", comparison, ".all.tsv")
+        paste0("experiment_qc_deseq_fc.", comparison, ".lib.tsv")
     )
     summary_path <- file.path(
         out_dir,
-        paste0("experiment_qc_deseq_fc.", comparison, ".all_sum.tsv")
+        paste0("experiment_qc_deseq_fc.", comparison, ".lib_sum.tsv")
     )
     expect_true(file.exists(result_path))
     expect_true(file.exists(summary_path))

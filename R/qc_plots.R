@@ -1039,7 +1039,7 @@ setMethod(
             if (is.null(plot_dir)) {
                 stop(paste0("====> Error: plot_dir is not provided, no output directory."))
             } else {
-                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".all_", plot_type, ".png")
+                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".lib_", plot_type, ".png")
 
                 png(file_path, width = 1500, height = pheight, res = 200)
                 print(p1)
@@ -1142,7 +1142,7 @@ setMethod(
             if (is.null(plot_dir)) {
                 stop(paste0("====> Error: plot_dir is not provided, no output directory."))
             } else {
-                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".all_position.png")
+                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".lib_position.png")
 
                 png(file_path, width = 1500, height = 1000, res = 200)
                 print(p1)

@@ -244,14 +244,14 @@ test_that("HTML Screen QC report is generated", {
           "oligo_name\tconsequence\tposition\tlog2FoldChange\tlfcSE\tpadj\tstat\tsequence\tadj_log2FoldChange\tadj_score\tadj_pval\tadj_fdr",
           "ENST01_chr1:1_100__CGC>TAC_aa\tMissense_Variant\t100\t-2.4601\t1\t1\tno impact\tATCG\t-2.4601\t-2.4601\t1\t1"
         ),
-    file.path(tempdir(), "experiment_qc_deseq_fc.test.all.tsv"))
+    file.path(tempdir(), "experiment_qc_deseq_fc.test.lib.tsv"))
 
     writeLines(
         c(
           "consequence\tnumber of depleted\tnumber of no impact\tnumber of enriched\tlfc range\ttotal number\ttotal number of outside range",
            "Synonymous_Variant\t0\t155\t0\t-6 ~ 2\t155\t0"
           ),
-    file.path(tempdir(), "experiment_qc_deseq_fc.test.all_sum.tsv"))
+    file.path(tempdir(), "experiment_qc_deseq_fc.test.lib_sum.tsv"))
 
     # Create files png
     make_dummy_png <- function(name) {
@@ -270,8 +270,8 @@ test_that("HTML Screen QC report is generated", {
         "experiment_qc_samples_tree.png",
         "experiment_qc_samples_corr.png",
         "experiment_qc_pca_samples.png",
-        "experiment_qc_deseq_fc.test.all_beeswarm.png",
-        "experiment_qc_deseq_fc.test.all_position.png"
+        "experiment_qc_deseq_fc.test.lib_beeswarm.png",
+        "experiment_qc_deseq_fc.test.lib_position.png"
     )
     
     lapply(png_files, make_dummy_png)

@@ -1112,14 +1112,14 @@ setMethod(
             dt_outs_summary <- rbind(dt1, dt2)
 
             write.table(df_outs,
-                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".all.tsv"),
+                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".lib.tsv"),
                         quote = FALSE,
                         sep = "\t",
                         row.names = FALSE,
                         col.names = TRUE)
 
             write.table(dt_outs_summary,
-                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".all_sum.tsv"),
+                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".lib_sum.tsv"),
                         quote = FALSE,
                         sep = "\t",
                         row.names = FALSE,
