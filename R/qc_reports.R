@@ -613,6 +613,8 @@ create_qc_reports <- function(samplesheet = NULL,
 
             cat("### 2.3. Run Experiment QC", "\n", sep = "")
             cat("\n", sep = "")
+            cat("<div style=\"padding: 12px 16px; margin: 8px 0 20px; border-left: 6px solid #8b1e3f; background: #f8e9ed; font-size: 1.2em; font-weight: bold;\">Library-dependent counts are used for DESeq2 significance calculations.</div>", "\n", sep = "")
+            cat("\n", sep = "")
             cat("#### 2.3.1. Sample Correlations", "\n", sep = "")
             cat("\n", sep = "")
             cat("```{r, echo = FALSE, out.height = \"50%\", out.width = \"50%\"}", "\n", sep = "")
