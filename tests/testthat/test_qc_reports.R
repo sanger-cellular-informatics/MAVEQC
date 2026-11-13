@@ -303,13 +303,15 @@ test_that("HTML Screen QC report is generated", {
       "Library-dependent counts are used for DESeq2 significance calculations.",
       fixed = TRUE
     )
-    experiment_qc_heading <- regexpr("2.3. Run Experiment QC", report_html, fixed = TRUE)[1]
+    experiment_qc_heading <- regexpr("<h3>2.3. Run Experiment QC</h3>", report_html, fixed = TRUE)[1]
     count_source_banner <- regexpr(
       "Library-dependent counts are used for DESeq2 significance calculations.",
       report_html,
       fixed = TRUE
     )[1]
-    first_experiment_qc_subheading <- regexpr("2.3.1. Sample Correlations", report_html, fixed = TRUE)[1]
+    first_experiment_qc_subheading <- regexpr("<h4>2.3.1. Sample Correlations</h4>", report_html, fixed = TRUE)[1]
+    expect_gt(experiment_qc_heading, 0L)
+    expect_gt(first_experiment_qc_subheading, 0L)
     expect_gt(count_source_banner, experiment_qc_heading)
     expect_lt(count_source_banner, first_experiment_qc_subheading)
 })
