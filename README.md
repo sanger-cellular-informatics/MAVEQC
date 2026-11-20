@@ -213,6 +213,9 @@ qcout_samqc_all(samqc, qc_type = "screen", out_dir = output_dir)
 ### QC 2: Experimental QC
 MAVEQC automatically creates the coldata (```maveqc_deseq_coldata```) from sample sheet for Screen QC.
 
+#### Primary DESeq2 significance results
+Primary DESeq2 significance calls use library-dependent counts. MAVEQC estimates size factors from synonymous-variant library-dependent counts and applies them to the library-dependent count matrix. Calls use DESeq2 adjusted p-values and shrunken log2 fold changes. Result tables and plots use `.lib` filename suffixes to identify the library-dependent results.
+
 #### coldata example:
 | sample_name | replicate | condition |
 | - | - | - |

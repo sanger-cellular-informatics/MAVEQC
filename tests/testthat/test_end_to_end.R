@@ -11,6 +11,7 @@ generate_outputs <- function(library_type, input_dir, output_dir) {
     qcout_samqc_all(samqc, qc_type = library_type, out_dir = output_dir)
 
     # Run QC2 (only for Screen QC analyses)
+    expqc <- NULL
     if (library_type == "screen") {
         expqc_obj <- create_experimentqc_object(samqc)
         expqc <- suppressWarnings(run_experiment_qc(expqc_obj))
@@ -21,6 +22,8 @@ generate_outputs <- function(library_type, input_dir, output_dir) {
 
     # Generate Report
     create_qc_reports(file.path(input_dir, "sample_sheet.tsv"), library_type, output_dir)
+
+    expqc
 }
 
 # E2E test Screen QC outputs
@@ -43,18 +46,20 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
         generate_outputs(library_type, input_dir, output_dir)
 
         # Expected output files
+        # This test checks expected output files; table contents are covered
+        # by test_qc_outs.R.
         expected_files <- as.data.frame(
             rbind(
                   c("MAVEQC_report.html", NA),
                   c("experiment_qc_corr.tsv", 10),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all.tsv", 2078),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_beeswarm.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_position.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_sum.tsv", 9),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all.tsv", 2078),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_beeswarm.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_position.png", NA),
-                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_sum.tsv", 9),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib.tsv", 2076),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib_beeswarm.png", NA),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib_position.png", NA),
+                  c("experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib_sum.tsv", 8),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib.tsv", 2076),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib_beeswarm.png", NA),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib_position.png", NA),
+                  c("experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib_sum.tsv", 8),
                   c("experiment_qc_pca_samples.png", NA),
                   c("experiment_qc_samples_corr.png", NA),
                   c("experiment_qc_samples_tree.png", NA),
@@ -117,10 +122,11 @@ test_that("End to end testing (Screen QC): correct output files are generated", 
             }
         }
 
-        # Check file size greater than zero
+        # Check non-TSV outputs are nonempty
         for (i in seq_along(expected_files$file_name)) {
             file_name <- expected_files$file_name[i]
-            if (file_name %in% generated_files$file_name && !grepl("\\.tsv$", file_name, ignore.case = TRUE)) {
+            if (file_name %in% generated_files$file_name &&
+                !grepl("\\.tsv$", file_name, ignore.case = TRUE)) {
                 generated_file_size <- generated_files[generated_files$file_name == file_name, ]$file_size_bytes
                 expect_gt(generated_file_size, 0,
                           label = sprintf("File '%s' with size %s that", file_name, generated_file_size))

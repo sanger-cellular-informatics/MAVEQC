@@ -20,25 +20,20 @@
     ]
   },
   {
-    "filename": "experiment_qc_deseq_fc.condition_Day15_vs_Day4.all.tsv",
+    "filename": "experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib.tsv",
     "file_type": "tsv",
     "headers": [
       "oligo_name",
       "consequence",
       "position",
       "log2FoldChange",
-      "lfcSE",
       "padj",
       "stat",
-      "sequence",
-      "adj_log2FoldChange",
-      "adj_score",
-      "adj_pval",
-      "adj_fdr"
+      "sequence"
     ]
   },
   {
-    "filename": "experiment_qc_deseq_fc.condition_Day15_vs_Day4.all_sum.tsv",
+    "filename": "experiment_qc_deseq_fc.condition_Day15_vs_Day4.lib_sum.tsv",
     "file_type": "tsv",
     "headers": [
       "consequence",
@@ -51,25 +46,20 @@
     ]
   },
   {
-    "filename": "experiment_qc_deseq_fc.condition_Day7_vs_Day4.all.tsv",
+    "filename": "experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib.tsv",
     "file_type": "tsv",
     "headers": [
       "oligo_name",
       "consequence",
       "position",
       "log2FoldChange",
-      "lfcSE",
       "padj",
       "stat",
-      "sequence",
-      "adj_log2FoldChange",
-      "adj_score",
-      "adj_pval",
-      "adj_fdr"
+      "sequence"
     ]
   },
   {
-    "filename": "experiment_qc_deseq_fc.condition_Day7_vs_Day4.all_sum.tsv",
+    "filename": "experiment_qc_deseq_fc.condition_Day7_vs_Day4.lib_sum.tsv",
     "file_type": "tsv",
     "headers": [
       "consequence",

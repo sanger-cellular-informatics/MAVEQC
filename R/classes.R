@@ -397,10 +397,6 @@ setClass("prcomp")
 #' @slot lib_pca_res                the pca results for all the samples using library counts
 #' @slot lib_deseq_res              a list of deseq results of all the comparison against reference using library counts
 #' @slot lib_deseq_res_anno         a list of deseq results with consequence annotations using library counts
-#' @slot all_deseq_rlog             a data frame of deseq rlog counts of all the samples using all counts
-#' @slot all_deseq_res              a list of deseq results of all the comparison against reference using all counts
-#' @slot all_deseq_res_anno         a list of deseq results with consequence annotations using all counts
-#' @slot all_deseq_res_anno_adj     a list of deseq results with consequence annotations using all counts and adjusted lfc and p value
 setClass("experimentQC",
     slots = list(
         samples = "list",
@@ -417,11 +413,7 @@ setClass("experimentQC",
         lib_corr_res = "matrix",
         lib_pca_res = "prcomp",
         lib_deseq_res = "list",
-        lib_deseq_res_anno = "list",
-        all_deseq_rlog = "data.frame",
-        all_deseq_res = "list",
-        all_deseq_res_anno = "list",
-        all_deseq_res_anno_adj = "list"
+        lib_deseq_res_anno = "list"
     ),
     prototype = list(
         samples = list(),
@@ -438,11 +430,7 @@ setClass("experimentQC",
         lib_corr_res = matrix(),
         lib_pca_res = prcomp(as.data.frame(matrix(round(runif(n = 25, min = 1, max = 20), 0), nrow = 5))),
         lib_deseq_res = list(),
-        lib_deseq_res_anno = list(),
-        all_deseq_rlog = data.frame(),
-        all_deseq_res =  list(),
-        all_deseq_res_anno =  list(),
-        all_deseq_res_anno_adj = list()
+        lib_deseq_res_anno = list()
     )
 )
 
