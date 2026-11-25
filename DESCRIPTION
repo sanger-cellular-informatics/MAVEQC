@@ -1,6 +1,6 @@
 Package: MAVEQC
 Title: A R package for MAVE QC
-Version: 0.3.0.229
+Version: 0.3.1.229
 Authors@R:
     person("Fei", "Sang", , "fei.sang@sanger.ac.uk", 
             role = c("aut", "cre"),
