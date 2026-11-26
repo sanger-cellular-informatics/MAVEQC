@@ -16,7 +16,6 @@ variables:
 
 build-docker:
   stage: build
-  timeout: 30 minutes
   image: docker:26.0.1
   tags:
     - autoscale-v2
