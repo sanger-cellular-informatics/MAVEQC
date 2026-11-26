@@ -21,14 +21,19 @@ COPY DESCRIPTION DESCRIPTION
 RUN groupadd -g ${STAFF} customstaff && \
     useradd -u ${DEVELOPER} -g customstaff -m -s /bin/bash developer \
     && apt-get update && apt-get install -y --no-install-recommends pandoc libssl-dev zlib1g-dev \
-    && R -e "install.packages(c('BiocManager', 'devtools')); \
-             devtools::install_deps('.'); \
-             BiocManager::install(c('DESeq2', 'DEGreport', 'apeglm')); \
-             devtools::install_version('MASS', version = '7.3-60', repos = 'https://cran.r-project.org'); \
-             devtools::install_version('Matrix', version = '1.6-5', repos = 'https://cran.r-project.org'); \
-             devtools::install_version('data.table', version = '1.14.10', repos = 'https://cran.r-project.org'); \
-             install.packages('ggbeeswarm', repos = 'https://cran.r-project.org')" \
     && rm -rf /var/lib/apt/lists/*
+
+# R dependencies are installed in separate layers so a failure names the
+# exact step and successful layers are cached for the next build.
+RUN Rscript -e "install.packages(c('BiocManager', 'devtools'))"
+RUN Rscript -e "devtools::install_deps('.', upgrade = 'never')"
+# update/ask = FALSE: never try to update base/recommended packages
+# (boot, MASS, Matrix, ...) in a non-interactive build.
+RUN Rscript -e "BiocManager::install(c('DESeq2', 'DEGreport', 'apeglm'), update = FALSE, ask = FALSE)"
+RUN Rscript -e "remotes::install_version('MASS', version = '7.3-60', repos = 'https://cran.r-project.org', upgrade = 'never')"
+RUN Rscript -e "remotes::install_version('Matrix', version = '1.6-5', repos = 'https://cran.r-project.org', upgrade = 'never')"
+RUN Rscript -e "remotes::install_version('data.table', version = '1.14.10', repos = 'https://cran.r-project.org', upgrade = 'never')"
+RUN Rscript -e "install.packages('ggbeeswarm')"
 
 # Initialise user
 USER developer
