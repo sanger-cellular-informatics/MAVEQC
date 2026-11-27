@@ -40,10 +40,16 @@ RUN Rscript -e "install.packages('pak')"
 RUN Rscript -e "options(repos = c(CRAN = 'https://cran.r-project.org')); pak::pkg_install('data.table@1.14.10')"
 # Matrix is pinned separately; data.table does not depend on it.
 RUN Rscript -e "pak::pkg_install('Matrix@1.6-5')"
-RUN Rscript -e "pak::local_install_deps(upgrade = FALSE)"
-RUN Rscript -e "pak::pkg_install(c('DESeq2', 'DEGreport', 'apeglm'), upgrade = FALSE)"
+# The snapshot mirror occasionally serves a broken binary ("is not a valid
+# binary, it is missing Meta/package.rds"), so each step below that downloads
+# many packages clears pak's cache and retries once if it fails.
+RUN Rscript -e "pak::local_install_deps(upgrade = FALSE)" \
+    || (Rscript -e "pak::cache_clean()" && Rscript -e "pak::local_install_deps(upgrade = FALSE)")
+RUN Rscript -e "pak::pkg_install(c('DESeq2', 'DEGreport', 'apeglm'), upgrade = FALSE)" \
+    || (Rscript -e "pak::cache_clean()" && Rscript -e "pak::pkg_install(c('DESeq2', 'DEGreport', 'apeglm'), upgrade = FALSE)")
 # devtools is not used for installation; the CI tests job runs devtools::test().
-RUN Rscript -e "pak::pkg_install(c('ggbeeswarm', 'devtools'), upgrade = FALSE)"
+RUN Rscript -e "pak::pkg_install(c('ggbeeswarm', 'devtools'), upgrade = FALSE)" \
+    || (Rscript -e "pak::cache_clean()" && Rscript -e "pak::pkg_install(c('ggbeeswarm', 'devtools'), upgrade = FALSE)")
 
 # Initialise user
 USER developer
