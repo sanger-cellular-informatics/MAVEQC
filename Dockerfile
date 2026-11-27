@@ -40,6 +40,11 @@ RUN Rscript -e "install.packages('pak')"
 RUN Rscript -e "options(repos = c(CRAN = 'https://cran.r-project.org')); pak::pkg_install('data.table@1.14.10')"
 # Matrix is pinned separately; data.table does not depend on it.
 RUN Rscript -e "pak::pkg_install('Matrix@1.6-5')"
+# pak repeatedly receives the reshape2 source tarball instead of the binary
+# from the snapshot mirror ("is not a valid binary, it is missing
+# reshape2/Meta/package.rds"). Base R's installer gets the correct binary, and
+# pak then keeps the installed copy instead of downloading it again.
+RUN Rscript -e "install.packages('reshape2')"
 # The snapshot mirror occasionally serves a broken binary ("is not a valid
 # binary, it is missing Meta/package.rds"), so each step below that downloads
 # many packages clears pak's cache and retries once if it fails.
