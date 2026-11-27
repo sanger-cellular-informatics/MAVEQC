@@ -18,9 +18,13 @@ COPY DESCRIPTION DESCRIPTION
 
 # Create developer user, add it to staff group and provide permissions to working directory
 # Install required dependencies
+# libcurl4-openssl-dev, libicu-dev, libpng-dev and perl are system requirements
+# of R dependencies (curl, stringi, png, GetoptLong); without them the CI build
+# and tests failed.
 RUN groupadd -g ${STAFF} customstaff && \
     useradd -u ${DEVELOPER} -g customstaff -m -s /bin/bash developer \
     && apt-get update && apt-get install -y --no-install-recommends pandoc libssl-dev zlib1g-dev \
+       libcurl4-openssl-dev libicu-dev libpng-dev perl \
     && rm -rf /var/lib/apt/lists/*
 
 # R dependencies are installed with pak, in separate layers so a failure
