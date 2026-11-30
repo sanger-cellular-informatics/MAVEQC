@@ -6,7 +6,7 @@ This changelog records releases from version 0.3.0.229 onwards.
 
 ## Unreleased
 
-## 1.0.0.229 - [25th November 2026]
+## 1.0.0.229 - [30th November 2026]
 
 ### Changed
 * Primary screen DESeq2 significance calls, plots, summaries and reports now use library-dependent counts. DESeq2 size factors are estimated from synonymous-variant library-dependent counts and applied to the library-dependent count matrix; calls use DESeq2 adjusted p-values and shrunken log2 fold changes.
