@@ -787,8 +787,9 @@ setMethod(
 
         qcplot_expqc_sample_corr(object = object, plot_dir = plot_dir)
         qcplot_expqc_sample_pca(object = object, plot_dir = plot_dir)
-        qcplot_expqc_deseq_fc(object = object, eqc_type = "all", plot_type = "beeswarm", plot_dir = plot_dir)
-        qcplot_expqc_deseq_fc_pos(object = object, eqc_type = "all", plot_dir = plot_dir)
+        # Plot primary DESeq2 results calculated from library-dependent counts.
+        qcplot_expqc_deseq_fc(object = object, plot_type = "beeswarm", plot_dir = plot_dir)
+        qcplot_expqc_deseq_fc_pos(object = object, plot_dir = plot_dir)
     }
 )
 
@@ -947,7 +948,6 @@ setGeneric("qcplot_expqc_deseq_fc", function(object, ...) {
 #' @export
 #' @name qcplot_expqc_deseq_fc
 #' @param object     experimentQC object
-#' @param eqc_type   library counts or all counts 
 #' @param cons       a vector of the selected consequences in the vep annotation file
 #' @param plot_type  beeswarm or violin
 #' @param plot_dir   the output plot directory
@@ -955,7 +955,6 @@ setMethod(
     "qcplot_expqc_deseq_fc",
     signature = "experimentQC",
     definition = function(object,
-                          eqc_type = c("lib", "all"),
                           cons = c("Synonymous_Variant",
                                    "LOF",
                                    "Missense_Variant"),
@@ -965,16 +964,10 @@ setMethod(
             stop(paste0("====> Error: plot_dir is not provided, no output directory."))
         }
 
-        eqc_type <- match.arg(eqc_type)
         plot_type <- match.arg(plot_type)
 
-        if (eqc_type == "lib") {
-            comparisions <- names(object@lib_deseq_res_anno)
-            df_list <- object@lib_deseq_res_anno
-        } else {
-            comparisions <- names(object@all_deseq_res_anno_adj)
-            df_list <- object@all_deseq_res_anno_adj
-        }
+        comparisions <- names(object@lib_deseq_res_anno)
+        df_list <- object@lib_deseq_res_anno
 
         ylimits <- vector()
         for (i in 1:length(df_list)) {
@@ -1046,7 +1039,7 @@ setMethod(
             if (is.null(plot_dir)) {
                 stop(paste0("====> Error: plot_dir is not provided, no output directory."))
             } else {
-                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".", eqc_type, "_", plot_type, ".png")
+                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".lib_", plot_type, ".png")
 
                 png(file_path, width = 1500, height = pheight, res = 200)
                 print(p1)
@@ -1067,14 +1060,12 @@ setGeneric("qcplot_expqc_deseq_fc_pos", function(object, ...) {
 #' @export
 #' @name qcplot_expqc_deseq_fc_pos
 #' @param object    experimentQC object
-#' @param eqc_type  library counts or all counts
 #' @param cons      a vector of all the consequences in the vep annotation file
 #' @param plot_dir  the output plot directory
 setMethod(
     "qcplot_expqc_deseq_fc_pos",
     signature = "experimentQC",
     definition = function(object,
-                          eqc_type = c("lib", "all"),
                           cons = c("Synonymous_Variant",
                                    "LOF",
                                    "Missense_Variant",
@@ -1088,15 +1079,8 @@ setMethod(
             stop(paste0("====> Error: plot_dir is not provided, no output directory."))
         }
 
-        eqc_type <- match.arg(eqc_type)
-
-        if (eqc_type == "lib") {
-            comparisions <- names(object@lib_deseq_res_anno)
-            df_list <- object@lib_deseq_res_anno
-        } else {
-            comparisions <- names(object@all_deseq_res_anno_adj)
-            df_list <- object@all_deseq_res_anno_adj
-        }
+        comparisions <- names(object@lib_deseq_res_anno)
+        df_list <- object@lib_deseq_res_anno
 
         colors <- select_colorblind("col15")[1:length(cons)]
         select_colors <- sapply(colors, function(x) t_col(x, 0.3), USE.NAMES = FALSE)
@@ -1158,7 +1142,7 @@ setMethod(
             if (is.null(plot_dir)) {
                 stop(paste0("====> Error: plot_dir is not provided, no output directory."))
             } else {
-                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".", eqc_type, "_position.png")
+                file_path <- paste0(plot_dir, "/", "experiment_qc_deseq_fc.", comparisions[i], ".lib_position.png")
 
                 png(file_path, width = 1500, height = 1000, res = 200)
                 print(p1)

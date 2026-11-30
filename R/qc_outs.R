@@ -967,7 +967,8 @@ setMethod(
         }
 
         qcout_expqc_corr(object = object, out_dir = out_dir)
-        qcout_expqc_deseq(object = object, eqc_type = "all", out_dir = out_dir)
+        # Export primary DESeq2 results calculated from library-dependent counts.
+        qcout_expqc_deseq(object = object, out_dir = out_dir)
     }
 )
 
@@ -1066,26 +1067,18 @@ setGeneric("qcout_expqc_deseq", function(object, ...) {
 #' @export
 #' @name qcout_expqc_deseq
 #' @param object   experimentQC object
-#' @param eqc_type library counts or all counts
 #' @param out_dir  the output directory
 setMethod(
     "qcout_expqc_deseq",
     signature = "experimentQC",
     definition = function(object,
-                          eqc_type = c("lib", "all"),
                           out_dir = NULL) {
         if (is.null(out_dir)) {
             stop(paste0("====> Error: out_dir is not provided, no output directory."))
         }
 
-        eqc_type <- match.arg(eqc_type)
-
         for (i in 1:length(object@comparisons)) {
-            if (eqc_type == "lib") {
-                df_outs <- object@lib_deseq_res_anno[[i]]
-            } else {
-                df_outs <- object@all_deseq_res_anno_adj[[i]]
-            }
+            df_outs <- object@lib_deseq_res_anno[[i]]
 
             tmpcons <- sort(unique(df_outs$consequence))
             cols <- c("consequence",
@@ -1108,7 +1101,9 @@ setMethod(
                 df_outs_summary[j, 4] <- nrow(df_tmp[stat == "enriched"])
 
                 df_outs_summary[j, 6] <- nrow(df_tmp)
-                df_outs_summary[j, 7] <- nrow(df_tmp[adj_log2FoldChange < maveqc_config$expqc_lfc_min | adj_log2FoldChange > maveqc_config$expqc_lfc_max])
+                df_outs_summary[j, 7] <- sum(df_tmp$log2FoldChange < maveqc_config$expqc_lfc_min |
+                                             df_tmp$log2FoldChange > maveqc_config$expqc_lfc_max,
+                                             na.rm = TRUE)
             }
 
             dt_outs_summary <- as.data.table(df_outs_summary)
@@ -1117,14 +1112,14 @@ setMethod(
             dt_outs_summary <- rbind(dt1, dt2)
 
             write.table(df_outs,
-                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".", eqc_type, ".tsv"),
+                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".lib.tsv"),
                         quote = FALSE,
                         sep = "\t",
                         row.names = FALSE,
                         col.names = TRUE)
 
             write.table(dt_outs_summary,
-                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".", eqc_type, "_sum.tsv"),
+                        file = paste0(out_dir, "/", "experiment_qc_deseq_fc.", object@comparisons[[i]], ".lib_sum.tsv"),
                         quote = FALSE,
                         sep = "\t",
                         row.names = FALSE,

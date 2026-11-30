@@ -1,7 +1,9 @@
 Package: MAVEQC
 Title: A R package for MAVE QC
-Version: 0.3.0.229
+Version: 1.0.0.229
 Authors@R:
+    person("Dijue", "Sun", , "ds39@sanger.ac.uk", role = "aut",
+            comment = c(ORCID = "0000-0001-6430-9996"))
     person("Fei", "Sang", , "fei.sang@sanger.ac.uk", 
             role = c("aut", "cre"),
             comment = c(ORCID = "YOUR-ORCID-ID"))

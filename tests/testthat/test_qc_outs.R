@@ -55,3 +55,50 @@ test_that("qcout_samqc_accepted sets threshold using qc_type", {
     )
     expect_equal(plasmid_output[["Pass Threshold (%)"]], 50)
 })
+
+test_that("qcout_expqc_deseq writes the primary DESeq2 result table and summary", {
+    out_dir <- withr::local_tempdir()
+    comparison <- "condition_Day15_vs_Day4"
+    primary_results <- data.table::data.table(
+        oligo_name = c("variant_1", "variant_2", "variant_3"),
+        position = c(101, 102, 103),
+        consequence = rep("Missense_Variant", 3),
+        log2FoldChange = c(-6.5, 0.2, 1.5),
+        padj = c(0.001, 0.8, 0.002),
+        stat = c("depleted", "no impact", "enriched"),
+        sequence = c("AAAA", "CCCC", "GGGG")
+    )
+    expqc <- methods::new(
+        "experimentQC",
+        comparisons = list(comparison),
+        lib_deseq_res_anno = list(primary_results)
+    )
+
+    qcout_expqc_deseq(expqc, out_dir = out_dir)
+
+    result_path <- file.path(
+        out_dir,
+        paste0("experiment_qc_deseq_fc.", comparison, ".lib.tsv")
+    )
+    summary_path <- file.path(
+        out_dir,
+        paste0("experiment_qc_deseq_fc.", comparison, ".lib_sum.tsv")
+    )
+    expect_true(file.exists(result_path))
+    expect_true(file.exists(summary_path))
+
+    output_results <- read.delim(result_path, check.names = FALSE)
+    expect_identical(names(output_results), names(primary_results))
+    expect_identical(output_results$sequence, primary_results$sequence)
+    expect_equal(output_results$log2FoldChange, primary_results$log2FoldChange)
+    expect_equal(output_results$padj, primary_results$padj)
+    expect_identical(output_results$stat, primary_results$stat)
+
+    output_summary <- read.delim(summary_path, check.names = FALSE)
+    expect_identical(output_summary$consequence, "Missense_Variant")
+    expect_equal(output_summary$`number of depleted`, 1)
+    expect_equal(output_summary$`number of no impact`, 1)
+    expect_equal(output_summary$`number of enriched`, 1)
+    expect_equal(output_summary$`total number`, 3)
+    expect_equal(output_summary$`total number of outside range`, 1)
+})

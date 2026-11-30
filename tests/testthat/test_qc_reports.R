@@ -244,14 +244,14 @@ test_that("HTML Screen QC report is generated", {
           "oligo_name\tconsequence\tposition\tlog2FoldChange\tlfcSE\tpadj\tstat\tsequence\tadj_log2FoldChange\tadj_score\tadj_pval\tadj_fdr",
           "ENST01_chr1:1_100__CGC>TAC_aa\tMissense_Variant\t100\t-2.4601\t1\t1\tno impact\tATCG\t-2.4601\t-2.4601\t1\t1"
         ),
-    file.path(tempdir(), "experiment_qc_deseq_fc.test.all.tsv"))
+    file.path(tempdir(), "experiment_qc_deseq_fc.test.lib.tsv"))
 
     writeLines(
         c(
           "consequence\tnumber of depleted\tnumber of no impact\tnumber of enriched\tlfc range\ttotal number\ttotal number of outside range",
            "Synonymous_Variant\t0\t155\t0\t-6 ~ 2\t155\t0"
           ),
-    file.path(tempdir(), "experiment_qc_deseq_fc.test.all_sum.tsv"))
+    file.path(tempdir(), "experiment_qc_deseq_fc.test.lib_sum.tsv"))
 
     # Create files png
     make_dummy_png <- function(name) {
@@ -270,8 +270,8 @@ test_that("HTML Screen QC report is generated", {
         "experiment_qc_samples_tree.png",
         "experiment_qc_samples_corr.png",
         "experiment_qc_pca_samples.png",
-        "experiment_qc_deseq_fc.test.all_beeswarm.png",
-        "experiment_qc_deseq_fc.test.all_position.png"
+        "experiment_qc_deseq_fc.test.lib_beeswarm.png",
+        "experiment_qc_deseq_fc.test.lib_position.png"
     )
     
     lapply(png_files, make_dummy_png)
@@ -296,4 +296,22 @@ test_that("HTML Screen QC report is generated", {
       "at least 40% of accepted reads are library reads",
       fixed = TRUE
     )
+
+    # Check the Screen report identifies the count source for significance calls.
+    expect_match(
+      report_html,
+      "Library-dependent counts are used for DESeq2 significance calculations.",
+      fixed = TRUE
+    )
+    experiment_qc_heading <- regexpr("<h3>2.3. Run Experiment QC</h3>", report_html, fixed = TRUE)[1]
+    count_source_banner <- regexpr(
+      "Library-dependent counts are used for DESeq2 significance calculations.",
+      report_html,
+      fixed = TRUE
+    )[1]
+    first_experiment_qc_subheading <- regexpr("<h4>2.3.1. Sample Correlations</h4>", report_html, fixed = TRUE)[1]
+    expect_gt(experiment_qc_heading, 0L)
+    expect_gt(first_experiment_qc_subheading, 0L)
+    expect_gt(count_source_banner, experiment_qc_heading)
+    expect_lt(count_source_banner, first_experiment_qc_subheading)
 })
